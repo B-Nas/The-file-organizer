@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>File Organizer</title>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        input { padding: 10px; width: 300px; }
+        button { padding: 10px 20px; margin-top: 10px; }
+        .results { margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<h2>Python File Organizer</h2>
+
+<form method="POST">
+    <label>Source Folder:</label><br>
+    <input type="text" name="source" placeholder="C:/Users/You/Downloads"><br><br>
+
+    <label>Output Folder:</label><br>
+    <input type="text" name="output" placeholder="C:/Users/You/Downloads/Organized"><br><br>
+
+    <button type="submit">Organize Files</button>
+</form>
+
+{% if results %}
+<div class="results">
+    <h3>Files Moved:</h3>
+    <ul>
+        {% for file, category in results %}
+            <li>{{ file }} → {{ category }}</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+</body>
+</html>
